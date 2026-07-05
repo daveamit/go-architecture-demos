@@ -1,0 +1,13 @@
+package billing
+
+import (
+	"context"
+
+	"example.com/modmono/internal/orders"
+)
+
+// The Friday-evening shortcut: skip the event, ask orders directly.
+func (s *Service) totalFor(ctx context.Context, svc *orders.Service, id string) int {
+	o, _ := svc.Get(ctx, id)
+	return o.Total
+}

@@ -1,0 +1,5 @@
+package billing
+
+import "example.com/modmono/internal/orders/internal/store"
+
+var _ = store.New

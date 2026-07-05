@@ -1,0 +1,16 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Build outputs
+*.exe
+*.test
+*.out
+/bin/
+/dist/
+01-folder-structure/myapp/myapp
+02-modular-monolith/modmono/service
+01-folder-structure/othermod-allowed/othermod-allowed

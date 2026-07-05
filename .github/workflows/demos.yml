@@ -1,0 +1,34 @@
+name: demos
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  demos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Part 1 demo
+        run: ./01-folder-structure/demo.sh
+      - name: Part 2 demo
+        run: ./02-modular-monolith/demo.sh
+      - name: myapp build, vet, test
+        working-directory: 01-folder-structure/myapp
+        run: |
+          go build ./...
+          go vet ./...
+          go test -race ./...
+      - name: modmono build, vet, test
+        working-directory: 02-modular-monolith/modmono
+        run: |
+          go build ./...
+          go vet ./...
+          go test -race ./...
+      - name: Tree must be clean after the demos
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }

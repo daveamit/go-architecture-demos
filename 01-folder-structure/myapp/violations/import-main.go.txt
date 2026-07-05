@@ -1,0 +1,3 @@
+package other
+
+import _ "example.com/myapp/cmd/myapp"

@@ -1,0 +1,5 @@
+package test
+
+import "testing"
+
+func TestFullSystemUnguarded(t *testing.T) { t.Log("this runs on every plain go test ./...") }

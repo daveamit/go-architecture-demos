@@ -1,0 +1,5 @@
+package other
+
+import "example.com/myapp/sub/internal/deep"
+
+var _ = deep.X
